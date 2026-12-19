@@ -21,7 +21,8 @@ jobs:
         with:
           persist-credentials: false
       - name: Verify Rust host
-        run: rustc -vV | grep -Fx "host: ${{ matrix.host }}"
+        run: |
+          rustc -vV | grep -Fx "host: ${{ matrix.host }}"
       - run: cargo fmt --all -- --check
       - run: cargo clippy --locked --workspace --all-targets -- -D warnings
       - run: cargo test --locked --workspace
